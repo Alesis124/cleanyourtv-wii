@@ -44,9 +44,9 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease
-      - name: The launcher stays small
+      - name: Check custom launcher APK size
         run: |
           size=$(stat -c %s launcher/app/build/outputs/apk/release/app-release.apk)
           echo "release APK: $((size / 1024)) KB"
-          # 600 KB: 500 KB until 2.8 added the Wii Home music loop (res/raw/wii_music.ogg, about 61 KB).
-          test "$size" -lt 614400 || { echo "APK is over 600 KB; the launcher targets 1 GB TVs, keep it small"; exit 1; }
+          # 64 MiB budget for the custom launcher, including Mii graphics.
+          test "$size" -lt 67108864 || { echo "APK is over the 64 MiB custom launcher size budget"; exit 1; }

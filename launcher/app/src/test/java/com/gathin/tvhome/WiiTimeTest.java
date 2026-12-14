@@ -37,8 +37,27 @@ public class WiiTimeTest {
 
     @Test
     public void spanishDateLine() {
-        assertEquals("Mié 21/10", WiiTime.date(4, 21, 10));
-        assertEquals("Dom 1/1", WiiTime.date(1, 1, 1));
-        assertEquals("Sáb 31/12", WiiTime.date(7, 31, 12));
+        java.util.Locale previous = java.util.Locale.getDefault();
+        try {
+            java.util.Locale.setDefault(new java.util.Locale("es", "ES"));
+            assertEquals("Mi\u00e9 21/10", WiiTime.date(4, 21, 10));
+            assertEquals("Dom 1/1", WiiTime.date(1, 1, 1));
+            assertEquals("S\u00e1b 31/12", WiiTime.date(7, 31, 12));
+        } finally {
+            java.util.Locale.setDefault(previous);
+        }
+    }
+
+    @Test
+    public void englishDateLine() {
+        java.util.Locale previous = java.util.Locale.getDefault();
+        try {
+            java.util.Locale.setDefault(java.util.Locale.US);
+            assertEquals("Wed 10/21", WiiTime.date(4, 21, 10));
+            assertEquals("Sun 1/1", WiiTime.date(1, 1, 1));
+            assertEquals("Sat 12/31", WiiTime.date(7, 31, 12));
+        } finally {
+            java.util.Locale.setDefault(previous);
+        }
     }
 }
