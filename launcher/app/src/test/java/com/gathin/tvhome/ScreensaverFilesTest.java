@@ -1,4 +1,4 @@
-package com.gathin.tvhome;
+package com.gathin.tvhome.wiiui;
 
 import org.junit.After;
 import org.junit.Before;
@@ -55,7 +55,7 @@ public class ScreensaverFilesTest {
     public void listKeepsRealMp4sInNameOrder() throws IOException {
         File dir = dir();
         file(dir, "b.mp4", 8);
-        file(dir, "A.mp4", 8);
+        file(dir, "Z.mp4", 8);
         file(dir, "a.mp4", 8);
         file(dir, "notes.txt", 8);
         file(dir, "empty.mp4", 0);
@@ -64,10 +64,10 @@ public class ScreensaverFilesTest {
         file(new File(dir, "nested"), "inside.mp4", 8);
         List<File> clips = ScreensaverFiles.list(dir);
         assertEquals(4, clips.size());
-        assertEquals("A.mp4", clips.get(0).getName());
-        assertEquals("a.mp4", clips.get(1).getName());
-        assertEquals("b.mp4", clips.get(2).getName());
-        assertEquals("clip.MP4", clips.get(3).getName());
+        assertEquals("a.mp4", clips.get(0).getName());
+        assertEquals("b.mp4", clips.get(1).getName());
+        assertEquals("clip.MP4", clips.get(2).getName());
+        assertEquals("Z.mp4", clips.get(3).getName());
         assertTrue(ScreensaverFiles.list(null).isEmpty());
         assertTrue(ScreensaverFiles.list(new File(dir, "missing")).isEmpty());
     }

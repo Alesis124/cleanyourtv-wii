@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wii_app_name">Home</string>
+    <string name="wii_inputs">Quellen</string>
+    <string name="wii_wifi">WLAN</string>
+    <string name="wii_settings">Einstellungen</string>
+    <string name="wii_choose_input">Quellen</string>
+    <string name="wii_connected">Verbunden</string>
+    <string name="wii_standby">Standby</string>
+    <string name="wii_not_connected">Kein Gerät</string>
+    <string name="wii_live_tv">Live TV</string>
+    <string name="wii_no_inputs">Keine Quellen gefunden</string>
+    <string name="wii_good_morning">Guten Morgen</string>
+    <string name="wii_good_afternoon">Guten Tag</string>
+    <string name="wii_good_evening">Guten Abend</string>
+    <string name="wii_good_night">Gute Nacht</string>
+    <string name="wii_ethernet">LAN</string>
+    <string name="wii_offline">Offline</string>
+    <string name="wii_not_available">Auf diesem TV nicht verfügbar</string>
+    <string name="wii_cant_open">%1$s lässt sich nicht öffnen</string>
+    <string name="wii_date_format">EEEE, d. MMMM</string>
+    <!-- Two lines next to the clock: the long German weekday and month names do not fit on one. -->
+    <string name="wii_date_format_home">EEEE\nd. MMMM</string>
+    <string name="wii_stats_cpu">CPU %1$d%%</string>
+    <string name="wii_stats_memory">Speicher %1$d MB frei</string>
+    <string name="wii_stats_storage">Speicherplatz %1$s frei</string>
+    <string name="wii_dream_name">Uhr</string>
+    <string name="wii_input_key_service_description">Öffnet die Quellenauswahl, wenn die Input-Taste der Fernbedienung gedrückt wird.</string>
+    <string name="wii_launcher_settings">Launcher-Einstellungen</string>
+    <string name="wii_columns_label">Apps pro Zeile</string>
+    <string name="wii_animations_state">Animationen: %1$s</string>
+    <string name="wii_advanced_effects">Erweiterte Effekte</string>
+    <string name="wii_advanced_effects_state">Erweiterte Effekte: %1$s</string>
+    <string name="wii_advanced_effects_warning">Hebt Kacheln an, vergrößert Symbole und glättet Farbübergänge. Kann den Speicherverbrauch erhöhen; die Wirkung hängt vom TV ab.</string>
+    <string name="wii_follow_theme">Design übernehmen (TV-Auswahl zurücksetzen)</string>
+    <string name="wii_follow_theme_hint">Verwendet Layout und Bewegung des aktuellen Designs oder der integrierten Einstellungen. Ein neues oder zurückgesetztes Design löscht die TV-Auswahl ebenfalls.</string>
+    <string name="wii_tv_settings">TV-Systemeinstellungen</string>
+    <string name="wii_on">Ein</string>
+    <string name="wii_off">Aus</string>
+    <string name="wii_enable">Aktivieren</string>
+    <string name="wii_dock_edit">Dock bearbeiten</string>
+    <string name="wii_dock_edit_hint">Wähle den Dock-Platz, den du ändern willst, und drücke OK. Zurück zum Beenden.</string>
+    <string name="wii_dock_edit_pick_app">Wähle jetzt die App für diesen Platz und drücke OK. Zurück, um einen anderen Platz zu wählen.</string>
+    <string name="wii_reorder">Apps anordnen</string>
+    <string name="wii_reorder_hint">OK hebt eine App an, Pfeiltasten verschieben sie, Zurück legt sie ab. Nochmals Zurück zum Beenden.</string>
+    <string name="wii_reorder_not_saved">Neue Reihenfolge konnte nicht gespeichert werden</string>
+    <string name="wii_app_library">App-Bibliothek</string>
+    <string name="wii_library_empty">Keine startbaren Apps gefunden</string>
+    <string name="wii_library_on_home">Auf dem Startbildschirm</string>
+    <string name="wii_library_add_home">Zum Startbildschirm</string>
+    <string name="wii_library_remove_shortcut">Vom Startbildschirm entfernen</string>
+    <string name="wii_library_open">Öffnen</string>
+    <string name="wii_library_app_info">App-Info</string>
+    <string name="wii_library_save_failed">Verknüpfung konnte nicht gespeichert werden</string>
+    <string name="wii_library_recent">Neu · Zum Startbildschirm</string>
+    <string name="wii_library_hint_add">Drücken: zu Start hinzufügen · Halten: Optionen</string>
+    <string name="wii_library_hint_open">Drücken: öffnen · Halten: Optionen</string>
+    <plurals name="wii_library_app_count">
+        <item quantity="one">%1$d App</item>
+        <item quantity="other">%1$d Apps</item>
+    </plurals>
+    <string name="wii_greeting_with_name">%1$s, %2$s</string>
+</resources>

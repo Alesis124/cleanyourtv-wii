@@ -67,17 +67,49 @@ public class RaceWeekendTest {
 
     @Test
     public void countdownRoundsUpAndChangesUnits() {
-        assertEquals("1 min", RaceWeekend.countdown(Duration.ofSeconds(20)));
-        assertEquals("42 min", RaceWeekend.countdown(Duration.ofMinutes(42)));
-        assertEquals("2h 14m", RaceWeekend.countdown(Duration.ofMinutes(134)));
-        assertEquals("1d 3h", RaceWeekend.countdown(Duration.ofHours(27).plusMinutes(10)));
+        android.content.res.Resources res =
+            org.mockito.Mockito.mock(android.content.res.Resources.class);
+
+        org.mockito.Mockito.when(res.getString(
+            R.string.race_countdown_minutes, 1L
+        )).thenReturn("1 min");
+
+        org.mockito.Mockito.when(res.getString(
+            R.string.race_countdown_minutes, 42L
+        )).thenReturn("42 min");
+
+        org.mockito.Mockito.when(res.getString(
+            R.string.race_countdown_hours, 2L, 14L
+        )).thenReturn("2h 14m");
+
+        org.mockito.Mockito.when(res.getString(
+            R.string.race_countdown_days, 1L, 3L
+        )).thenReturn("1d 3h");
+        assertEquals("1 min", RaceWeekend.countdown(res, Duration.ofSeconds(20)));
+        assertEquals("42 min", RaceWeekend.countdown(res, Duration.ofMinutes(42)));
+        assertEquals("2h 14m", RaceWeekend.countdown(res, Duration.ofMinutes(134)));
+        assertEquals("1d 3h", RaceWeekend.countdown(res, Duration.ofHours(27).plusMinutes(10)));
     }
 
     @Test
     public void namesForThePanel() {
+        android.content.res.Resources res =
+            org.mockito.Mockito.mock(android.content.res.Resources.class);
+
+        org.mockito.Mockito.when(
+            res.getString(R.string.race_qualifying_short)
+        ).thenReturn("QUALI");
+
+        org.mockito.Mockito.when(
+            res.getString(R.string.race_qualifying)
+        ).thenReturn("Qualifying");
+
+        org.mockito.Mockito.when(
+            res.getString(R.string.race_sprint_qualifying_short)
+        ).thenReturn("SQ");
         assertEquals("United States GP", AUSTIN.shortName());
-        assertEquals("QUALI", AUSTIN.sessions.get(3).shortName());
-        assertEquals("Qualifying", AUSTIN.sessions.get(3).title());
-        assertEquals("SQ", new RaceWeekend.Session("sprint quali", Instant.EPOCH).shortName());
+        assertEquals("QUALI", AUSTIN.sessions.get(3).shortName(res));
+        assertEquals("Qualifying", AUSTIN.sessions.get(3).title(res));
+        assertEquals("SQ", new RaceWeekend.Session("sprint quali", Instant.EPOCH).shortName(res));
     }
 }

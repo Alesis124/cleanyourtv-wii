@@ -195,11 +195,11 @@ public class AlexaBridgeService extends Service {
 
     private Notification notification() {
         NotificationManager nm = getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, getString(R.string.alexa_bridge_name),
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, getString(R.string.wii_alexa_bridge_name),
                 NotificationManager.IMPORTANCE_MIN));
         return new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle(getString(R.string.alexa_bridge_name))
+                .setContentTitle(getString(R.string.wii_alexa_bridge_name))
                 .setOngoing(true)
                 .build();
     }
@@ -318,8 +318,8 @@ public class AlexaBridgeService extends Service {
     }
 
     private static AccessibilityService accessibility() {
-        AccessibilityService s = HomeKeyService.instance;
-        return s != null ? s : InputKeyService.instance;
+        AccessibilityService s = HomeKeyService.running;
+        return s != null ? s : InputKeyService.running;
     }
 
     /**
@@ -541,7 +541,7 @@ public class AlexaBridgeService extends Service {
                 if (android.os.Build.VERSION.SDK_INT >= 26) category = pm.getApplicationInfo(pkg, 0).category;
             } catch (PackageManager.NameNotFoundException ignored) {
             }
-            rank.put(pkg, WiiOrder.rank(pkg, category));
+            rank.put(pkg, com.gathin.tvhome.wiiui.WiiOrder.rank(pkg, category));
         }
         Collections.sort(ordered, (a, b) -> {
             int r = Integer.compare(rank.get(a), rank.get(b));

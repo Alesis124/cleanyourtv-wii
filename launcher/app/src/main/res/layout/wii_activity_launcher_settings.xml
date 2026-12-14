@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF101419"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="72dp"
+        android:paddingEnd="72dp"
+        android:paddingTop="38dp"
+        android:paddingBottom="38dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/wii_launcher_settings"
+            android:textColor="#FFFFFFFF"
+            android:textSize="34sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/wii_columns_label"
+            android:textColor="#FFFFFFFF"
+            android:textSize="20sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/wii_columns4" style="@style/wii_SettingsColumnChoice" android:text="4" />
+            <TextView android:id="@+id/wii_columns5" style="@style/wii_SettingsColumnChoice" android:text="5" />
+            <TextView android:id="@+id/wii_columns6" style="@style/wii_SettingsColumnChoice" android:text="6" />
+            <TextView android:id="@+id/wii_columns7" style="@style/wii_SettingsColumnChoice" android:text="7" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/wii_rows_below_dock_label"
+            android:textColor="#FFFFFFFF"
+            android:textSize="20sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/wii_rows0" style="@style/wii_SettingsColumnChoice" android:text="0" />
+            <TextView android:id="@+id/wii_rows1" style="@style/wii_SettingsColumnChoice" android:text="1" />
+            <TextView android:id="@+id/wii_rows2" style="@style/wii_SettingsColumnChoice" android:text="2" />
+            <TextView android:id="@+id/wii_rows3" style="@style/wii_SettingsColumnChoice" android:text="3" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/wii_wiiMusicChoice"
+            style="@style/wii_SettingsRow"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:id="@+id/wii_wallpaperChoice"
+            style="@style/wii_SettingsRow"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:id="@+id/wii_animationsChoice"
+            style="@style/wii_SettingsRow"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:id="@+id/wii_advancedChoice"
+            style="@style/wii_SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/wii_advanced_effects_warning"
+            android:textColor="#FFACB8C1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/wii_followThemeChoice"
+            style="@style/wii_SettingsRow"
+            android:layout_marginTop="18dp"
+            android:text="@string/wii_follow_theme" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="@string/wii_follow_theme_hint"
+            android:textColor="#FFACB8C1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/wii_defaultHomeChoice"
+            style="@style/wii_SettingsRow"
+            android:layout_marginTop="28dp"
+            android:text="@string/wii_home_settings" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="@string/wii_home_settings_help"
+            android:textColor="#FFACB8C1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/wii_tvSettingsChoice"
+            style="@style/wii_SettingsRow"
+            android:layout_marginTop="18dp"
+            android:text="@string/wii_tv_settings" />
+    </LinearLayout>
+</ScrollView>

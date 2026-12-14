@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The module card prompt: who is asking (app label, package, signing key) and two buttons.
+     Keep hidden is focused first; Back means Keep hidden too. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/wii_glass_panel"
+    android:paddingStart="26dp"
+    android:paddingEnd="26dp"
+    android:paddingTop="22dp"
+    android:paddingBottom="20dp"
+    android:elevation="12dp">
+
+    <TextView
+        android:id="@+id/wii_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="#FFFFFFFF"
+        android:textSize="22sp"
+        android:fontFamily="@font/wii_outfit_medium"
+        android:letterSpacing="-0.01" />
+
+    <TextView
+        android:id="@+id/wii_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="#D9FFFFFF"
+        android:textSize="15sp"
+        android:lineSpacingExtra="3sp"
+        android:fontFamily="@font/wii_outfit" />
+
+    <TextView
+        android:id="@+id/wii_names"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="#D9FFFFFF"
+        android:textSize="15sp"
+        android:lineSpacingExtra="3sp"
+        android:fontFamily="@font/wii_outfit" />
+
+    <TextView
+        android:id="@+id/wii_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/wii_card_prompt_hint"
+        android:textColor="#99FFFFFF"
+        android:textSize="13sp"
+        android:fontFamily="@font/wii_outfit" />
+
+    <TextView
+        android:id="@+id/wii_identity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:maxLines="2"
+        android:textColor="#80FFFFFF"
+        android:textSize="12sp"
+        android:letterSpacing="0.03"
+        android:fontFamily="@font/wii_outfit" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <TextView
+            android:id="@+id/wii_btnKeep"
+            style="@style/wii_TopButton"
+            android:text="@string/wii_card_keep_hidden"
+            android:nextFocusUp="@+id/wii_btnKeep"
+            android:nextFocusDown="@+id/wii_btnKeep"
+            android:nextFocusLeft="@+id/wii_btnKeep"
+            android:nextFocusRight="@+id/wii_btnShow" />
+
+        <TextView
+            android:id="@+id/wii_btnShow"
+            style="@style/wii_TopButton"
+            android:text="@string/wii_card_show"
+            android:nextFocusUp="@+id/wii_btnShow"
+            android:nextFocusDown="@+id/wii_btnShow"
+            android:nextFocusLeft="@+id/wii_btnKeep"
+            android:nextFocusRight="@+id/wii_btnShow" />
+    </LinearLayout>
+</LinearLayout>

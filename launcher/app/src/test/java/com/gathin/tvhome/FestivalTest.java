@@ -35,10 +35,20 @@ public class FestivalTest {
 
     @Test
     public void greetingDefaultsByFestivalAndCanBeOverridden() {
-        assertEquals("Happy Dussehra", Festival.parse("dussehra", "", "", "").greetingText());
-        assertEquals("Happy Diwali", Festival.parse("DIWALI", "", "", "").greetingText());
-        assertEquals("", Festival.parse("onam", "", "", "").greetingText());
-        assertEquals("Shubho Bijoya", Festival.parse("dussehra", "", "  Shubho‮ Bijoya ", "").greetingText());
+        android.content.res.Resources res =
+            org.mockito.Mockito.mock(android.content.res.Resources.class);
+
+        org.mockito.Mockito.when(
+            res.getString(R.string.festival_dussehra_greeting)
+        ).thenReturn("Happy Dussehra");
+
+        org.mockito.Mockito.when(
+            res.getString(R.string.festival_diwali_greeting)
+        ).thenReturn("Happy Diwali");
+        assertEquals("Happy Dussehra", Festival.parse("dussehra", "", "", "").greetingText(res));
+        assertEquals("Happy Diwali", Festival.parse("DIWALI", "", "", "").greetingText(res));
+        assertEquals("", Festival.parse("onam", "", "", "").greetingText(res));
+        assertEquals("Shubho Bijoya", Festival.parse("dussehra", "", "  Shubho‮ Bijoya ", "").greetingText(res));
     }
 
     @Test

@@ -1,4 +1,4 @@
-package com.gathin.tvhome;
+package com.gathin.tvhome.wiiui;
 
 import org.junit.Test;
 
